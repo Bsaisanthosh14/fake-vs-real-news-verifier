@@ -221,3 +221,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+# NewsVerify AI project files
+
+# Dataset files
+Fake.csv
+True.csv
+cleaned_news.csv
+dataset/*.csv
+
+# Mac system files
+.DS_Store
+
+# Environment secrets
+.env
+
+# Python virtual environments
+venv/
+.venv/
