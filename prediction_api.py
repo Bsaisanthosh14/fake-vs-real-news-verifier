@@ -1,8 +1,11 @@
+from pathlib import Path
+
 import joblib
 import numpy as np
 
-# Load trained model
-model = joblib.load("news_pipeline.pkl")
+# Load the model relative to this file so the app works from any working directory.
+MODEL_PATH = Path(__file__).resolve().parent / "news_pipeline.pkl"
+model = joblib.load(MODEL_PATH)
 
 
 def predict_news(news):

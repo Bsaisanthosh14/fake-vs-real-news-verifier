@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 import joblib
 
@@ -14,8 +16,18 @@ from sklearn.metrics import (
     confusion_matrix
 )
 
+PROJECT_DIR = Path(__file__).resolve().parent
+
 # 1. Load dataset
-data = pd.read_csv("cleaned_news.csv")
+data = pd.read_csv(PROJECT_DIR / "dataset" / "cleaned_news.csv")
+required_columns = {"content", "label"}
+missing_columns = required_columns - set(data.columns)
+if missing_columns:
+    raise ValueError(
+        "Dataset is missing required columns: " + ", ".join(sorted(missing_columns))
+    )
+if data["content"].isna().any() or data["label"].isna().any():
+    raise ValueError("Dataset content and label columns cannot contain missing values.")
 
 X = data["content"]
 y = data["label"]
@@ -75,6 +87,7 @@ print("\nConfusion Matrix:")
 print(confusion_matrix(y_test, y_pred))
 
 # 7. Save complete pipeline
-joblib.dump(model, "news_pipeline.pkl")
+model_path = PROJECT_DIR / "news_pipeline.pkl"
+joblib.dump(model, model_path)
 
-print("\nModel saved successfully!")
+print(f"\nModel saved to {model_path}")

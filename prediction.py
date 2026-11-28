@@ -1,8 +1,10 @@
+from pathlib import Path
+
 import joblib
 import numpy as np
 
 # Load saved ML pipeline
-model = joblib.load("news_pipeline.pkl")
+model = joblib.load(Path(__file__).resolve().parent / "news_pipeline.pkl")
 
 
 def predict_news(news):

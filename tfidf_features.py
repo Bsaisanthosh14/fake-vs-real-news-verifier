@@ -1,10 +1,12 @@
+from pathlib import Path
+
 import pandas as pd
 
 from sklearn.model_selection import train_test_split
 from sklearn.feature_extraction.text import TfidfVectorizer
 
-# Load cleaned dataset
-data = pd.read_csv("cleaned_news.csv")
+PROJECT_DIR = Path(__file__).resolve().parent
+data = pd.read_csv(PROJECT_DIR / "dataset" / "cleaned_news.csv")
 
 # Input and output
 X = data["content"]

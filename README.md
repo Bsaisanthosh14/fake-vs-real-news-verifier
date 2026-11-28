@@ -1,93 +1,54 @@
-Fake vs True News Verifier
+# Fake vs True News Verifier
 
-An AI-powered web application that analyzes news text and predicts whether it is likely to be FAKE or TRUE using Machine Learning.
+An AI-powered news text classifier built with Python, Flask, scikit-learn, TF-IDF, and logistic regression. It predicts whether text resembles examples labeled FAKE or TRUE and shows class probabilities and influential n-grams. This is a machine-learning estimate, not independent fact-checking.
 
-Project Overview
+## Try the GitHub Pages app
 
-Fake vs True News Verifier uses Natural Language Processing (NLP) and Machine Learning to classify news content.
+Open the [NewsVerify AI website](https://bsaisanthosh14.github.io/fake-vs-real-news-verifier/). The static page runs the trained model in your browser; the article text is not sent to a server. The model is an exported version of the project's TF-IDF and logistic-regression pipeline.
 
-The application provides:
+## Run the Flask app locally
 
-- News classification (FAKE / TRUE)
-- Prediction confidence
-- Fake and true probability scores
-- Important words and phrases (N-grams) influencing the prediction
-- A modern, responsive web interface
+Requirements: Python 3.9 or newer and the packages in `requirements.txt`.
 
-Technologies Used
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\Scripts\activate
+python -m pip install -r requirements.txt
+python app.py
+```
 
-- Python – Core programming language
-- Flask – Backend web framework
-- Scikit-learn – Machine Learning
-- TF-IDF – Text feature extraction
-- Logistic Regression – Classification algorithm
-- HTML, CSS, JavaScript – Frontend
+Open the local address printed by Flask. The home page is `/`; predictions are available at `POST /api/predict` with JSON such as:
 
-Project Structure
+```json
+{"news": "Article text to analyze"}
+```
 
-fake-vs-real-news-verifier/
-│
-├── app.py
-├── prediction.py
-├── prediction_api.py
-├── train_model.py
-├── clean_data.py
-├── split_data.py
-├── tfidf_features.py
-├── inspect_data.py
-├── news_pipeline.pkl
-├── requirements.txt
-│
-├── templates/
-│   └── index.html
-│
-├── static/
-│   ├── css/
-│   │   └── style.css
-│   └── js/
-│       └── script.js
-│
-└── tests/
-    └── test_app.py
+The API validates inputs and returns a prediction, confidence, fake/true probabilities, and important n-grams. The input limit is 20,000 characters.
 
-Installation and Setup
+## Prepare data and retrain
 
-1. Clone the repository:
+To retrain, place the Kaggle-style `Fake.csv` and `True.csv` files in `dataset/`. Both need `title` and `text` columns.
 
-git clone https://github.com/Bsaisanthosh14/fake-vs-real-news-verifier.git
+```bash
+python clean_data.py
+python inspect_data.py
+python split_data.py
+python train_model.py
+```
 
-2. Open the project directory:
+This creates `dataset/cleaned_news.csv` and trains `news_pipeline.pkl`. The cleaned dataset is excluded from Git; the currently trained model and its browser export are included. To use CSV files from elsewhere, pass `--fake`, `--true`, and optionally `--output` to `clean_data.py`.
 
-cd fake-vs-real-news-verifier
+## Run checks
 
-3. Install dependencies:
+```bash
+python -m unittest discover -s tests -v
+```
 
-pip install -r requirements.txt
+## Project structure
 
-4. Start the application:
-
-python3 app.py
-
-5. Open your browser:
-
-http://127.0.0.1:5000
-
-How It Works
-
-1. User enters news text.
-2. Frontend sends the text to the Flask API.
-3. TF-IDF converts text into numerical features.
-4. Logistic Regression predicts the news category.
-5. The application displays the prediction and probability scores.
-
-Important Note
-
-This application provides a machine-learning prediction, not independent verification of factual accuracy. Always consult reliable sources before trusting a news claim.
-
-Project Status
-
-Development in progress.
-
-Contributors
-
-Developed as a collaborative AI/ML academic project.
+- `app.py`, `templates/`, `static/`: local Flask app and interface
+- `prediction_api.py`, `prediction.py`: web and command-line predictions
+- `clean_data.py`, `inspect_data.py`, `split_data.py`: dataset preparation and inspection
+- `tfidf_features.py`, `train_model.py`: feature exploration and model training
+- `docs/`: GitHub Pages interface and browser model
+- `PROJECT_ARCHITECTURE.md`: system workflow
